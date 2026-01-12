@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn AI Formatter</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <i class="fa-brands fa-linkedin"></i> <span>AutoFormat<span
+                    style="color:var(--accent-color)">AI</span></span>
+        </div>
+        <div class="header-controls">
+            <button id="focus-mode-btn" title="Focus Mode"><i class="fa-solid fa-expand"></i></button>
+            <button id="settings-btn" title="Settings"><i class="fa-solid fa-cog"></i></button>
+        </div>
+    </header>
+
+    <div class="editor-container">
+        <div class="editor-toolbar">
+            <button class="tool-btn" data-format="bold" title="Bold"><i class="fa-solid fa-bold"></i></button>
+            <button class="tool-btn" data-format="italic" title="Italic"><i class="fa-solid fa-italic"></i></button>
+            <button class="tool-btn" data-format="list" title="Bullet Points"><i
+                    class="fa-solid fa-list-ul"></i></button>
+            <button class="tool-btn" id="magic-format-btn" title="AI Beautify"><i
+                    class="fa-solid fa-wand-magic-sparkles" style="color:var(--accent-color)"></i></button>
+            <button class="tool-btn" id="emoji-picker-btn" title="Emoji"><i
+                    class="fa-regular fa-face-smile"></i></button>
+            <button class="tool-btn" id="templates-btn" title="Templates"><i
+                    class="fa-regular fa-file-lines"></i></button>
+        </div>
+        <textarea id="post-editor" placeholder="Start writing your viral post..."></textarea>
+        <div class="stats-bar">
+            <span id="word-count">0 words</span>
+            <span id="read-time">0 min read</span>
+        </div>
+    </div>
+
+    <div class="features-grid" id="tools-panel">
+
+        <!-- AI Tools -->
+        <div class="feature-card">
+            <div class="feature-title"><i class="fa-solid fa-robot"></i> AI Enhance</div>
+            <button class="action-btn" id="fix-grammar-btn"><i class="fa-solid fa-check-double"></i> Grammar &
+                Tone</button>
+            <button class="action-btn" id="generate-hook-btn"><i class="fa-solid fa-magnet"></i> Generate Hook</button>
+            <button class="action-btn" id="generate-cta-btn"><i class="fa-solid fa-bullhorn"></i> Generate CTA</button>
+        </div>
+
+        <!-- Tags & Visuals -->
+        <div class="feature-card">
+            <div class="feature-title"><i class="fa-solid fa-hashtag"></i> Reach & Visuals</div>
+            <button class="action-btn" id="suggest-hashtags-btn"><i class="fa-solid fa-tags"></i> AI Hashtags</button>
+            <button class="action-btn" id="emoji-style-btn"><i class="fa-solid fa-icons"></i> Auto Emoji</button>
+            <div id="hashtag-results" class="trend-chips"></div>
+        </div>
+
+        <!-- Premium Stats -->
+        <div class="feature-card" style="grid-column: span 2; border-color: var(--warning-color);">
+            <div class="feature-title">
+                <i class="fa-solid fa-chart-line"></i> Predictor & Trends
+                <span class="premium-badge">PRO</span>
+            </div>
+            <div class="stats-bar" style="margin-bottom: 0.5rem;">
+                <span>Engagement Score: <strong id="score-val" style="color:var(--success-color)">--</strong></span>
+            </div>
+            <button class="action-btn" id="analyze-trends-btn"><i class="fa-solid fa-fire"></i> Find Trending
+                Keywords</button>
+            <div id="trend-results" class="ai-suggestion hidden"></div>
+        </div>
+
+    </div>
+
+    <!-- AI Suggestions Area (Dynamic) -->
+    <div id="ai-output-area" class="editor-container hidden">
+        <div class="ai-suggestion">
+            <strong><i class="fa-solid fa-lightbulb"></i> AI Suggestion:</strong>
+            <p id="ai-suggestion-text">Try adding a question to boost engagement!</p>
+            <div style="display:flex; gap:0.5rem; margin-top:0.5rem;">
+                <button class="chip" id="apply-suggestion">Apply</button>
+                <button class="chip" id="dismiss-suggestion"
+                    style="background:transparent; border:1px solid var(--text-secondary)">Dismiss</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-actions">
+        <button class="secondary-btn" id="schedule-btn" title="Set Reminder"><i
+                class="fa-regular fa-clock"></i></button>
+        <button class="secondary-btn" id="save-draft-btn" title="Save Draft"><i
+                class="fa-regular fa-floppy-disk"></i></button>
+        <button class="primary-btn" id="copy-btn">
+            <i class="fa-regular fa-clipboard"></i> Copy & Format
+        </button>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>
